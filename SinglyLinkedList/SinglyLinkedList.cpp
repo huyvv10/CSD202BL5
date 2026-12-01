@@ -42,10 +42,7 @@ class SinglyLinkedList{
 			}
 		}
 		
-		//Return number of nodes within the list
-		int countNode(){
-			
-		}
+
 		
 		void addLast(int x){
 			Node* newNode = new Node(x);
@@ -56,7 +53,18 @@ class SinglyLinkedList{
 				tail=newNode;
 			}
 		}
-		
+
+		//Return number of nodes within the list
+		int countNode(){
+			int count=0;
+			Node* cur=head;
+			while (cur!=nullptr){
+				count++;
+				cur=cur->next;
+			}
+			return count;
+		}
+				
 		void display(){
 			Node* cur=head;
 			while (cur!=nullptr){
@@ -80,6 +88,7 @@ int main(){
 	myList.addLast(3);
 	myList.addLast(6);
 	myList.display() ;
+	cout<<"Number of nodes: "<<myList.countNode()<<endl;
 	
 	return 0;
 }

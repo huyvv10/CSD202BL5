@@ -64,6 +64,61 @@ class SinglyLinkedList{
 			}
 			return count;
 		}
+		
+		//Insert the element x into the position pos
+		void addAtPos(int x, int pos){
+			int n=countNode();
+			if (pos<0 || pos>n) return;
+			if (pos==0){
+				addFirst(x); return;
+			}
+			if (pos==n){
+				addLast(x); return;
+			}
+			int i=0;
+			Node* cur=head;
+			while(i!=pos-1){
+				i++;
+				cur=cur->next;
+			}
+			Node* newNode = new Node(x);
+			newNode->next=cur->next;
+			cur->next=newNode;
+		}
+		
+		//Return the maximum value of the element within the list
+		//Return -999 incase the list is empty.
+		int getMax(){
+			if (isEmpty()) return -999;
+			int max=head->info;
+			Node* cur=head->next;	
+			while (cur!=nullptr){
+				if (cur->info>max) max=cur->info;
+				cur=cur->next;
+			}		
+			return max;
+		}
+		//Get maximum value using for loop
+		int getMax2(){
+			if (isEmpty()) return -999;
+			int max=head->info;
+			for (Node* cur=head; cur!=nullptr; cur=cur->next)
+				if (cur->info>max) max=cur->info;
+			return max;		
+		}
+		
+		//Return the minimum value of the element within the list
+		//Return -999 incase the list is empty.
+		int getMin(){
+			if (isEmpty()) return -999;
+			int min=head->info;
+			Node* cur=head->next;	
+			while (cur!=nullptr){
+				if (cur->info<min) min=cur->info;
+				cur=cur->next;
+			}		
+			return min;			
+		}
 				
 		void display(){
 			Node* cur=head;
@@ -73,6 +128,55 @@ class SinglyLinkedList{
 			}
 			cout<<endl;
 		}
+		
+		//Return the postion first found x winthin the list
+		//Return -1 incase find not found
+		int getFirstPos(int x){
+			int pos=-1, i=0;
+			Node* cur=head;
+			while (cur!=nullptr){
+				if (cur->info==x){
+					pos=i; break;
+				}
+				i++;
+				cur=cur->next;
+			}
+			return pos;
+		}
+		
+		//Return the position theK of x within the list
+		//Return -1 incase find not found or out of range.
+		int getPosTheK(int x, int theK){
+			int i=0, count=0, pos=-1, n;
+			n = countNode();
+			if (isEmpty() || theK<=0 || theK>n) return -1;
+			Node* cur=head;
+			while (cur!=nullptr){
+				if (cur->info==x){
+					count++;
+					if (count==theK){
+						pos=i; break;
+					}
+				}
+				i++;
+				cur=cur->next;
+			}
+			return pos;
+		}
+		
+		//Return a node at postion pos
+		Node* getNodeAtPos(int pos){
+			int n=countNode();
+			if (isEmpty() || pos<0 || pos>=n) return nullptr;
+			Node* cur=head;
+			int i=0;
+			while (i!=pos){
+				i++;
+				cur=cur->next;
+			}
+			return cur;				
+		}
+		
 };
 
 int main(){
@@ -89,6 +193,34 @@ int main(){
 	myList.addLast(6);
 	myList.display() ;
 	cout<<"Number of nodes: "<<myList.countNode()<<endl;
-	
+	int x, pos;
+//	cout<<"Input x = "; cin>>x;
+//	cout<<"Input position: "; cin>>pos;
+//	myList.addAtPos(x, pos);
+//	myList.display();
+	cout<<"The maximum value: "<<myList.getMax()<<endl;
+	cout<<"The minimum value: "<<myList.getMin()<<endl;
+//	cout<<"Input searching number: x = "; cin>>x;
+//	pos = myList.getFirstPos(x);
+//	if (pos!=-1)
+//		cout<<"The position first found "<<x<<" is: "<<pos<<endl;
+//	else
+//		cout<<"Find not found "<<x<<endl;
+//	cout<<"Input searching number: x = "; cin>>x;
+//	int theK;
+//	cout<<"Input theK = "; cin>>theK;
+//	pos = myList.getPosTheK(x, theK);
+//	if (pos!=-1)
+//		cout<<"The position the-"<<theK<<" of "<<x<<" is: "<<pos<<endl;
+//	else					
+//		cout<<"Find not found "<<x <<" at the position the-"<<theK<<endl;
+	cout<<"Input position to get value: "; cin>>pos;
+	Node* p = myList.getNodeAtPos(pos);
+	if (p!=nullptr)
+		cout<<"The value of a node at position "<<pos
+			<<" is: "<<p->info<<endl;
+	else
+		cout<<"The list is empty or the position "<<pos
+			<<" is out of the range"<<endl;		
 	return 0;
 }

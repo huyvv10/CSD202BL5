@@ -177,6 +177,25 @@ class SinglyLinkedList{
 			return cur;				
 		}
 		
+		//Update newValue at the postion pos
+		void editValueAtPos(int pos, int newValue){
+			int n=countNode();
+			if (isEmpty() || pos<0 || pos>=n) return;
+			int i=0;
+			Node* cur=head;
+			while (i!=pos){
+				i++;
+				cur=cur->next;
+			}
+			cur->info=newValue;
+		}
+		
+		//Let p is an average value of the list
+		//Update all elements increase 200% to 
+		//which greater than p
+		void increaseDoubleGreaterThanAvg(){
+			
+		}
 };
 
 int main(){
@@ -214,13 +233,19 @@ int main(){
 //		cout<<"The position the-"<<theK<<" of "<<x<<" is: "<<pos<<endl;
 //	else					
 //		cout<<"Find not found "<<x <<" at the position the-"<<theK<<endl;
+//	cout<<"Input position to get value: "; cin>>pos;
+//	Node* p = myList.getNodeAtPos(pos);
+//	if (p!=nullptr)
+//		cout<<"The value of a node at position "<<pos
+//			<<" is: "<<p->info<<endl;
+//	else
+//		cout<<"The list is empty or the position "<<pos
+//			<<" is out of the range"<<endl;		
+	cout<<"10. Update new value at pos"<<endl;
 	cout<<"Input position to get value: "; cin>>pos;
-	Node* p = myList.getNodeAtPos(pos);
-	if (p!=nullptr)
-		cout<<"The value of a node at position "<<pos
-			<<" is: "<<p->info<<endl;
-	else
-		cout<<"The list is empty or the position "<<pos
-			<<" is out of the range"<<endl;		
+	cout<<"Input a new value to update: "; cin>>x;
+	myList.editValueAtPos(pos, x);	
+	myList.display();
+	
 	return 0;
 }

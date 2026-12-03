@@ -190,11 +190,22 @@ class SinglyLinkedList{
 			cur->info=newValue;
 		}
 		
+		//Return the average value of all elements
+		double avg(){
+			int sum=0;
+			Node* cur=head;
+			while (cur!=nullptr){
+				sum+=cur->info;
+				cur=cur->next;
+			}
+			return sum/countNode();
+		}
 		//Let p is an average value of the list
-		//Update all elements increase 200% to 
-		//which greater than p
+		//Update all elements increase 200% to which is greater than p
 		void increaseDoubleGreaterThanAvg(){
-			
+			double vAvg=avg();
+			for(Node* cur=head; cur!=nullptr; cur=cur->next)
+				if (cur->info>vAvg) cur->info=cur->info*2;
 		}
 };
 
@@ -246,6 +257,8 @@ int main(){
 	cout<<"Input a new value to update: "; cin>>x;
 	myList.editValueAtPos(pos, x);	
 	myList.display();
-	
+	cout<<"11. Edit double"<<endl;
+	myList.increaseDoubleGreaterThanAvg() ;
+	myList.display();
 	return 0;
 }

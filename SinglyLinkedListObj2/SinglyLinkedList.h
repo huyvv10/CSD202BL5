@@ -23,5 +23,26 @@ class SinglyLinkedList{
 		void displayByPrice(double p1, double p2);
 		
 		//Return number of nodes within the list
-		int countNodes();
+		int countNode();
+		
+		//Return the average price of all cars
+		double avgPrice();
+		
+		//Increase 20% of all cars whose prices are greater than the average price
+		void modifyPriceUnderAverage();
+		
+		//Return the maximum price (the most expensive car)
+		double getMaxPrice();
+
+		Node* getNodeAtPos(int pos) ;
+		void removeFirst();
+		void removeLast();
+		void removeAtPos(int pos);		
+		
+		int getPosMaxTheK(int theK);
+		//Move the car whose price is the most expensive car to the last.
+		//Move the second car in case there are more than 2 cars have the same price.
+		void moveToLast();
+		
+		
 };

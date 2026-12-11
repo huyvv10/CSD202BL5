@@ -10,6 +10,7 @@ long long fibonacii(int n){
 	if (n<2) return n;
 	return fibonacii(n-1)+fibonacii(n-2);
 }
+
 int main(){
 	int n;
 	cin>>n;

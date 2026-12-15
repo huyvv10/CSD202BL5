@@ -283,6 +283,104 @@ class BSTree {
 		
 			return nullptr;
 		}
+		
+		//Return the maximum node of the left subtree of xRoot
+		Node* getTheRightMostNode(Node* xRoot){
+			if(xRoot==nullptr) return nullptr;
+			Node* cur=xRoot->left;
+			while (cur->right!=nullptr){
+				cur=cur->right;
+			}
+			return cur;
+		}
+		//Delete by copy the right most node of the left subtree
+		Node* deleteByCopying(Node* xRoot, int x){
+			if (xRoot==nullptr) return nullptr;
+			if (x < xRoot->info){
+				xRoot->left = deleteByCopying(xRoot->left, x);
+			} else if (x > xRoot->info){
+				xRoot->right = deleteByCopying(xRoot->right, x);
+			} else {
+				//Case 1: Deleted node is a leaf node
+				if (xRoot->left==nullptr && xRoot->right==nullptr){
+					delete xRoot;
+					return nullptr;
+				}				
+				//Case 2: Deleted node only has a left child
+				if (xRoot->right==nullptr){
+					Node* tmp=xRoot->left;
+					delete xRoot;
+					return tmp;
+				}
+				//Case 3: Deleted node only has a right child
+				if (xRoot->left==nullptr){
+					Node* tmp=xRoot->right;
+					delete xRoot;
+					return tmp;
+				}
+				//Case 4: Deleted node has two children
+				Node* copyNode = getTheRightMostNode(xRoot);	
+				xRoot->info = copyNode->info;
+				xRoot->left = deleteByCopying(xRoot->left, copyNode->info);		
+				return xRoot;	
+			}
+			return xRoot;
+		}
+		
+		//Delete by merge the right subtree of deleted node 
+		//to the right most node
+		Node* deleteByMerging(Node* xRoot, int x){
+			if (xRoot==nullptr) return nullptr;
+			if (x < xRoot->info){
+				xRoot->left = deleteByMerging(xRoot->left, x);
+			} else if (x > xRoot->info){
+				xRoot->right = deleteByMerging(xRoot->right, x);
+			} else {
+				//Case 1: Deleted node is a leaf node
+				if (xRoot->left==nullptr && xRoot->right==nullptr){
+					delete xRoot;
+					return nullptr;
+				}				
+				//Case 2: Deleted node only has a left child
+				if (xRoot->right==nullptr){
+					Node* tmp=xRoot->left;
+					delete xRoot;
+					return tmp;
+				}
+				//Case 3: Deleted node only has a right child
+				if (xRoot->left==nullptr){
+					Node* tmp=xRoot->right;
+					delete xRoot;
+					return tmp;
+				}
+				//Case 4: Deleted node has two children
+				Node* mergeNode = getTheRightMostNode(xRoot);
+				Node* tmp=xRoot->left;
+				mergeNode->right = xRoot->right;
+				delete xRoot;
+				return tmp;
+			}
+			return xRoot;		
+		}
+		
+		Node* rightRotate(Node* xRoot){
+			if(xRoot==nullptr) return nullptr;
+			Node* K = xRoot->left;
+			xRoot->left = K->right;
+			K->right = xRoot;
+			return K;
+		}
+		
+		Node* leftRotate(Node* xRoot){
+			if (xRoot==nullptr) return nullptr;
+			Node* K = xRoot->right;
+			xRoot->right = K->left;
+			K->left = xRoot;
+			return K;
+		}
+		
+
+
 };
 
 int main() {
@@ -303,25 +401,32 @@ int main() {
 //	myT.insert3(myT.root, 10);
 	cout<<"PreOrder traversal"<<endl;
 	myT.preOrder(myT.root);
-	cout<<"\nInOrder traversal"<<endl;
-	myT.inOrder(myT.root);
-	cout<<"\nPostOrder traversal"<<endl;
-	myT.postOrder(myT.root);
-	cout<<"\nBFS"<<endl;
+//	cout<<"\nInOrder traversal"<<endl;
+//	myT.inOrder(myT.root);
+//	cout<<"\nPostOrder traversal"<<endl;
+//	myT.postOrder(myT.root);
+//	cout<<"\nBFS"<<endl;
+//	myT.breadth_traversal();
+//	cout<<"\nNumber of nodes: "<<myT.countNode(myT.root)<<endl;
+//	cout<<"Number of nodes BFS: "<<myT.countNode2(myT.root)<<endl;
+//	cout<<"Number of nodes which have only left child: "<<myT.countNodeOnlyLeftChild()<<endl;
+//	cout<<"Number of nodes which have only right child: "<<myT.countNodeOnlyRightChild()<<endl;
+//	cout<<"Number of nodes which have 2 children: "<<myT.countNodeWithTwoChildren()<<endl;
+//	cout<<"Number of nodes which are internal node: "<<myT.countInternalNodes()<<endl;
+//	cout<<"Number of nodes which are external node: "<<myT.countExternalNodes()<<endl;
+//	cout<<"The maximum value: "<<myT.getMaximumNode(myT.root)->info<<endl;
+//	cout<<"The minimum value: "<<myT.getMinimumNode(myT.root)->info<<endl;
+//	cout<<"Node p 4-th with 2 children by BFS: "<<
+//		myT.getNodeWithTwoChildrenByBFS(myT.root, 4)->info<<endl;
+//	int count=0;
+//	cout<<"Node p 3rd with 2 children by preOrder: "
+//		<<myT.getNodeWith2ChildrenByPreOrder(myT.root, 3, &count)->info<<endl;
+//	cout<<"\nDelete by Copying"<<endl;
+//	myT.root = myT.deleteByCopying(myT.root, 10);
+//	myT.breadth_traversal();
+	cout<<"\nDelete by Merging"<<endl;
+	myT.root = myT.deleteByMerging(myT.root, 10);
 	myT.breadth_traversal();
-	cout<<"\nNumber of nodes: "<<myT.countNode(myT.root)<<endl;
-	cout<<"Number of nodes BFS: "<<myT.countNode2(myT.root)<<endl;
-	cout<<"Number of nodes which have only left child: "<<myT.countNodeOnlyLeftChild()<<endl;
-	cout<<"Number of nodes which have only right child: "<<myT.countNodeOnlyRightChild()<<endl;
-	cout<<"Number of nodes which have 2 children: "<<myT.countNodeWithTwoChildren()<<endl;
-	cout<<"Number of nodes which are internal node: "<<myT.countInternalNodes()<<endl;
-	cout<<"Number of nodes which are external node: "<<myT.countExternalNodes()<<endl;
-	cout<<"The maximum value: "<<myT.getMaximumNode(myT.root)->info<<endl;
-	cout<<"The minimum value: "<<myT.getMinimumNode(myT.root)->info<<endl;
-	cout<<"Node p 4-th with 2 children by BFS: "<<
-		myT.getNodeWithTwoChildrenByBFS(myT.root, 4)->info<<endl;
-	int count=0;
-	cout<<"Node p 3rd with 2 children by preOrder: "
-		<<myT.getNodeWith2ChildrenByPreOrder(myT.root, 3, &count)->info<<endl;
+	
 	return 0;
 }

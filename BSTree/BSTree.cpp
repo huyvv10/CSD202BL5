@@ -18,79 +18,60 @@ class BSTree {
 		~BSTree() {}
 
 		bool isEmpty() {
-			return root==nullptr;
+			return root == nullptr;
 		}
 
 		Node* insertNode(Node*& xRoot, int x) {
-			Node* newNode = new Node(x);
-			if (xRoot==nullptr) {
-				xRoot=newNode;
+			if (xRoot == nullptr) {
+				xRoot = new Node(x);
 				return xRoot;
 			}
 			if (x < xRoot->info) {
-				if (xRoot->left==nullptr) {
-					xRoot->left=newNode;
-					return xRoot;
-				} else
-					xRoot->left = insertNode(xRoot->left, x);
+				xRoot->left = insertNode(xRoot->left, x);
 			} else if (x > xRoot->info) {
-				if (xRoot->right==nullptr) {
-					xRoot->right=newNode;
-					return xRoot;
-				} else
-					xRoot->right = insertNode(xRoot->right, x);
-			} else
-				return xRoot;
+				xRoot->right = insertNode(xRoot->right, x);
+			}
 			return xRoot;
 		}
 
 		void insert2(Node*& xRoot, int x) {
-			Node* newNode = new Node(x);
-			if (xRoot==nullptr) {
-				xRoot=newNode;
+			if (xRoot == nullptr) {
+				xRoot = new Node(x);
 				return;
 			}
-			if (x < xRoot->info)
-				if (xRoot->left==nullptr) {
-					xRoot->left = newNode;
-					return;
-				} else
-					insert2(xRoot->left, x);
-			else {
-				if (xRoot->right==nullptr) {
-					xRoot->right = newNode;
-					return;
-				} else
-					insert2(xRoot->right, x);
+			if (x < xRoot->info) {
+				insert2(xRoot->left, x);
+			} else if (x > xRoot->info) {
+				insert2(xRoot->right, x);
 			}
-			return;
 		}
-
 
 		void visit(Node* p) {
-			if (p==nullptr) return;
-			cout<<p->info<<" ";
+			if (p == nullptr) return;
+			cout << p->info << " ";
 		}
 
-		//PreOrder: GLR - Root->Left->Right
+		// PreOrder: Root -> Left -> Right
 		void preOrder(Node* xRoot) {
-			if (xRoot==nullptr) return;
+			if (xRoot == nullptr) return;
 			visit(xRoot);
-			if (xRoot->left!=nullptr) preOrder(xRoot->left);
-			if (xRoot->right!=nullptr) preOrder(xRoot->right);
+			preOrder(xRoot->left);
+			preOrder(xRoot->right);
 		}
-		//InOrder: LGR - Left->Root->Right
+
+		// InOrder: Left -> Root -> Right
 		void inOrder(Node* xRoot) {
-			if (xRoot==nullptr) return;
-			if (xRoot->left!=nullptr) inOrder(xRoot->left);
+			if (xRoot == nullptr) return;
+			inOrder(xRoot->left);
 			visit(xRoot);
-			if (xRoot->right!=nullptr) inOrder(xRoot->right);
+			inOrder(xRoot->right);
 		}
-		//PostOrder: LRG - Left->Right->Root
+
+		// PostOrder: Left -> Right -> Root
 		void postOrder(Node* xRoot) {
-			if (xRoot==nullptr) return;
-			if (xRoot->left!=nullptr) postOrder(xRoot->left);
-			if (xRoot->right!=nullptr) postOrder(xRoot->right);
+			if (xRoot == nullptr) return;
+			postOrder(xRoot->left);
+			postOrder(xRoot->right);
 			visit(xRoot);
 		}
 
@@ -99,288 +80,270 @@ class BSTree {
 			queue<Node*> myQ;
 			myQ.push(root);
 			while (!myQ.empty()) {
-				Node* p = (Node*)myQ.front();
+				Node* p = myQ.front();
 				visit(p);
 				myQ.pop();
-				if (p->left!=nullptr) myQ.push(p->left);
-				if (p->right!=nullptr) myQ.push(p->right);
+				if (p->left != nullptr) myQ.push(p->left);
+				if (p->right != nullptr) myQ.push(p->right);
 			}
 		}
-		
-		//Return number of nodes are existing in the tree
-		int countNode(Node* xRoot){
-			int count=0, l=0, r=0;
-			if (xRoot==nullptr) return 0;
-			count++;
-			if (xRoot->left!=nullptr) 
-				l = countNode(xRoot->left);
-			if (xRoot->right!=nullptr) 
-				r = countNode(xRoot->right);
-			return count+l+r;	
+
+		int countNode(Node* xRoot) {
+			if (xRoot == nullptr) return 0;
+			return 1 + countNode(xRoot->left) + countNode(xRoot->right);
 		}
-		
-		int countNode2(Node* xRoot){
-			int count=0;
-			if (isEmpty()) return 0;
+
+		int countNode2(Node* xRoot) {
+			if (xRoot == nullptr) return 0;
+			int count = 0;
 			queue<Node*> myQ;
-			myQ.push(root);
+			myQ.push(xRoot);
 			while (!myQ.empty()) {
-				Node* p = (Node*)myQ.front();
+				Node* p = myQ.front();
 				count++;
 				myQ.pop();
-				if (p->left!=nullptr) myQ.push(p->left);
-				if (p->right!=nullptr) myQ.push(p->right);
-			}
-			return count;			
-		}
-		
-		//Return number of nodes which have only a left child
-		int countNodeOnlyLeftChild(){
-			int count=0;
-			if (isEmpty()) return 0;
-			queue<Node*> myQ;
-			myQ.push(root);
-			while (!myQ.empty()) {
-				Node* p = (Node*)myQ.front();
-				if (p->left!=nullptr && p->right==nullptr)
-					count++;
-				myQ.pop();
-				if (p->left!=nullptr) myQ.push(p->left);
-				if (p->right!=nullptr) myQ.push(p->right);
+				if (p->left != nullptr) myQ.push(p->left);
+				if (p->right != nullptr) myQ.push(p->right);
 			}
 			return count;
 		}
 
-		//Return number of nodes which have only a right child
-		int countNodeOnlyRightChild(){
-			int count=0;
+		int countNodeOnlyLeftChild() {
 			if (isEmpty()) return 0;
+			int count = 0;
 			queue<Node*> myQ;
 			myQ.push(root);
 			while (!myQ.empty()) {
-				Node* p = (Node*)myQ.front();
-				if (p->left==nullptr && p->right!=nullptr)
+				Node* p = myQ.front();
+				if (p->left != nullptr && p->right == nullptr)
 					count++;
 				myQ.pop();
-				if (p->left!=nullptr) myQ.push(p->left);
-				if (p->right!=nullptr) myQ.push(p->right);
+				if (p->left != nullptr) myQ.push(p->left);
+				if (p->right != nullptr) myQ.push(p->right);
 			}
 			return count;
 		}
 
-		//Return number of nodes which have only a right child
-		int countNodeWithTwoChildren(){
-			int count=0;
+		int countNodeOnlyRightChild() {
 			if (isEmpty()) return 0;
+			int count = 0;
 			queue<Node*> myQ;
 			myQ.push(root);
 			while (!myQ.empty()) {
-				Node* p = (Node*)myQ.front();
-				if (p->left!=nullptr && p->right!=nullptr)
+				Node* p = myQ.front();
+				if (p->left == nullptr && p->right != nullptr)
 					count++;
 				myQ.pop();
-				if (p->left!=nullptr) myQ.push(p->left);
-				if (p->right!=nullptr) myQ.push(p->right);
+				if (p->left != nullptr) myQ.push(p->left);
+				if (p->right != nullptr) myQ.push(p->right);
 			}
 			return count;
 		}
 
-		//Return number of nodes which is a leaf node - no children
-		int countExternalNodes(){
-			int count=0;
+		int countNodeWithTwoChildren() {
 			if (isEmpty()) return 0;
+			int count = 0;
 			queue<Node*> myQ;
 			myQ.push(root);
 			while (!myQ.empty()) {
-				Node* p = (Node*)myQ.front();
-				if (p->left==nullptr && p->right==nullptr)
+				Node* p = myQ.front();
+				if (p->left != nullptr && p->right != nullptr)
 					count++;
 				myQ.pop();
-				if (p->left!=nullptr) myQ.push(p->left);
-				if (p->right!=nullptr) myQ.push(p->right);
+				if (p->left != nullptr) myQ.push(p->left);
+				if (p->right != nullptr) myQ.push(p->right);
 			}
 			return count;
 		}
-		//Return number of internal nodes - which have atleast one child
-		int countInternalNodes(){
-			int count=0;
+
+		int countExternalNodes() {
 			if (isEmpty()) return 0;
+			int count = 0;
 			queue<Node*> myQ;
 			myQ.push(root);
 			while (!myQ.empty()) {
-				Node* p = (Node*)myQ.front();
-				if (p->left!=nullptr || p->right!=nullptr)
+				Node* p = myQ.front();
+				if (p->left == nullptr && p->right == nullptr)
 					count++;
 				myQ.pop();
-				if (p->left!=nullptr) myQ.push(p->left);
-				if (p->right!=nullptr) myQ.push(p->right);
+				if (p->left != nullptr) myQ.push(p->left);
+				if (p->right != nullptr) myQ.push(p->right);
 			}
 			return count;
 		}
-		
-		//Return the node has the maximum value - The right most node		
-		Node* getMaximumNode(Node* xRoot){			
-			if (xRoot==nullptr) return nullptr;
-			Node* cur=xRoot;
-			while (cur->right !=nullptr){
-				cur=cur->right;
+
+		int countInternalNodes() {
+			if (isEmpty()) return 0;
+			int count = 0;
+			queue<Node*> myQ;
+			myQ.push(root);
+			while (!myQ.empty()) {
+				Node* p = myQ.front();
+				if (p->left != nullptr || p->right != nullptr)
+					count++;
+				myQ.pop();
+				if (p->left != nullptr) myQ.push(p->left);
+				if (p->right != nullptr) myQ.push(p->right);
+			}
+			return count;
+		}
+
+		Node* getMaximumNode(Node* xRoot) {
+			if (xRoot == nullptr) return nullptr;
+			Node* cur = xRoot;
+			while (cur->right != nullptr) {
+				cur = cur->right;
 			}
 			return cur;
 		}
-		
-		//Return the node has the minimum value - The left most node		
-		Node* getMinimumNode(Node* xRoot){			
-			if (xRoot==nullptr) return nullptr;
-			Node* cur=xRoot;
-			while (cur->left!=nullptr){
-				cur=cur->left;
+
+		Node* getMinimumNode(Node* xRoot) {
+			if (xRoot == nullptr) return nullptr;
+			Node* cur = xRoot;
+			while (cur->left != nullptr) {
+				cur = cur->left;
 			}
 			return cur;
 		}
-		
-		//Return node the-k traversal by BFS, which have two children
-		Node* getNodeWithTwoChildrenByBFS(Node* xRoot, int k){
-			int count=0;
-			if (isEmpty()) return nullptr;
+
+		Node* getNodeWithTwoChildrenByBFS(Node* xRoot, int k) {
+			if (xRoot == nullptr || k <= 0) return nullptr;
+			int count = 0;
 			queue<Node*> myQ;
-			myQ.push(root);
+			myQ.push(xRoot);
 			while (!myQ.empty()) {
-				Node* p = (Node*)myQ.front();
-				if (p->left!=nullptr && p->right!=nullptr)
+				Node* p = myQ.front();
+				if (p->left != nullptr && p->right != nullptr)
 					count++;
-				if (count==k) return p;
+				if (count == k) return p;
 				myQ.pop();
-				if (p->left!=nullptr) myQ.push(p->left);
-				if (p->right!=nullptr) myQ.push(p->right);
+				if (p->left != nullptr) myQ.push(p->left);
+				if (p->right != nullptr) myQ.push(p->right);
 			}
-			return nullptr;			
+			return nullptr;
 		}
-		
-		//Root-Left-Right
-		//Find node p the-k with 2 children traversal by preOrder.
-		Node* getNodeWith2ChildrenByPreOrder(Node* xRoot, int theK, int *count){
-			if (xRoot==nullptr) return nullptr;
-			if (xRoot->left!=nullptr && xRoot->right!=nullptr)
+
+		Node* getNodeWith2ChildrenByPreOrder(Node* xRoot, int theK, int* count) {
+			if (xRoot == nullptr) return nullptr;
+			if (xRoot->left != nullptr && xRoot->right != nullptr) {
 				(*count)++;
-			if (*count==theK) return xRoot;
-			
+				if (*count == theK) return xRoot;
+			}
 			Node* p = getNodeWith2ChildrenByPreOrder(xRoot->left, theK, count);
-			if (p!=nullptr) return p;
-			
+			if (p != nullptr) return p;
 			return getNodeWith2ChildrenByPreOrder(xRoot->right, theK, count);
 		}
-		
-		//Left-Right-Root
-		//Find node p the-k with 2 children traversal by postOrder.
-		Node* getNodeWith2ChildrenByPostOrder(Node* xRoot, int theK, int *count){
-		
+
+		Node* getNodeWith2ChildrenByPostOrder(Node* xRoot, int theK, int* count) {
+			if (xRoot == nullptr) return nullptr;
+			Node* p = getNodeWith2ChildrenByPostOrder(xRoot->left, theK, count);
+			if (p != nullptr) return p;
+
+			p = getNodeWith2ChildrenByPostOrder(xRoot->right, theK, count);
+			if (p != nullptr) return p;
+
+			if (xRoot->left != nullptr && xRoot->right != nullptr) {
+				(*count)++;
+				if (*count == theK) return xRoot;
+			}
 			return nullptr;
 		}
-		
-		//Left-Root-Right
-		//Find node p the-k with 2 children traversal by inOrder.
-		Node* getNodeWith2ChildrenByInOrder(Node* xRoot, int theK, int *count){
-		
-			return nullptr;
+
+		Node* getNodeWith2ChildrenByInOrder(Node* xRoot, int theK, int* count) {
+			if (xRoot == nullptr) return nullptr;
+			Node* p = getNodeWith2ChildrenByInOrder(xRoot->left, theK, count);
+			if (p != nullptr) return p;
+
+			if (xRoot->left != nullptr && xRoot->right != nullptr) {
+				(*count)++;
+				if (*count == theK) return xRoot;
+			}
+			return getNodeWith2ChildrenByInOrder(xRoot->right, theK, count);
 		}
-		
-		//Return the maximum node of the left subtree of xRoot
-		Node* getTheRightMostNode(Node* xRoot){
-			if(xRoot==nullptr) return nullptr;
-			Node* cur=xRoot->left;
-			while (cur->right!=nullptr){
-				cur=cur->right;
+
+		Node* getTheRightMostNode(Node* xRoot) {
+			if (xRoot == nullptr || xRoot->left == nullptr) return nullptr;
+			Node* cur = xRoot->left;
+			while (cur->right != nullptr) {
+				cur = cur->right;
 			}
 			return cur;
 		}
-		//Delete by copy the right most node of the left subtree
-		Node* deleteByCopying(Node* xRoot, int x){
-			if (xRoot==nullptr) return nullptr;
-			if (x < xRoot->info){
+
+		Node* deleteByCopying(Node* xRoot, int x) {
+			if (xRoot == nullptr) return nullptr;
+			if (x < xRoot->info) {
 				xRoot->left = deleteByCopying(xRoot->left, x);
-			} else if (x > xRoot->info){
+			} else if (x > xRoot->info) {
 				xRoot->right = deleteByCopying(xRoot->right, x);
 			} else {
-				//Case 1: Deleted node is a leaf node
-				if (xRoot->left==nullptr && xRoot->right==nullptr){
+				if (xRoot->left == nullptr && xRoot->right == nullptr) {
 					delete xRoot;
 					return nullptr;
-				}				
-				//Case 2: Deleted node only has a left child
-				if (xRoot->right==nullptr){
-					Node* tmp=xRoot->left;
+				}
+				if (xRoot->right == nullptr) {
+					Node* tmp = xRoot->left;
 					delete xRoot;
 					return tmp;
 				}
-				//Case 3: Deleted node only has a right child
-				if (xRoot->left==nullptr){
-					Node* tmp=xRoot->right;
+				if (xRoot->left == nullptr) {
+					Node* tmp = xRoot->right;
 					delete xRoot;
 					return tmp;
 				}
-				//Case 4: Deleted node has two children
-				Node* copyNode = getTheRightMostNode(xRoot);	
+				Node* copyNode = getTheRightMostNode(xRoot);
 				xRoot->info = copyNode->info;
-				xRoot->left = deleteByCopying(xRoot->left, copyNode->info);		
-				return xRoot;	
+				xRoot->left = deleteByCopying(xRoot->left, copyNode->info);
+				return xRoot;
 			}
 			return xRoot;
 		}
-		
-		//Delete by merge the right subtree of deleted node 
-		//to the right most node
-		Node* deleteByMerging(Node* xRoot, int x){
-			if (xRoot==nullptr) return nullptr;
-			if (x < xRoot->info){
+
+		Node* deleteByMerging(Node* xRoot, int x) {
+			if (xRoot == nullptr) return nullptr;
+			if (x < xRoot->info) {
 				xRoot->left = deleteByMerging(xRoot->left, x);
-			} else if (x > xRoot->info){
+			} else if (x > xRoot->info) {
 				xRoot->right = deleteByMerging(xRoot->right, x);
 			} else {
-				//Case 1: Deleted node is a leaf node
-				if (xRoot->left==nullptr && xRoot->right==nullptr){
+				if (xRoot->left == nullptr && xRoot->right == nullptr) {
 					delete xRoot;
 					return nullptr;
-				}				
-				//Case 2: Deleted node only has a left child
-				if (xRoot->right==nullptr){
-					Node* tmp=xRoot->left;
+				}
+				if (xRoot->right == nullptr) {
+					Node* tmp = xRoot->left;
 					delete xRoot;
 					return tmp;
 				}
-				//Case 3: Deleted node only has a right child
-				if (xRoot->left==nullptr){
-					Node* tmp=xRoot->right;
+				if (xRoot->left == nullptr) {
+					Node* tmp = xRoot->right;
 					delete xRoot;
 					return tmp;
 				}
-				//Case 4: Deleted node has two children
 				Node* mergeNode = getTheRightMostNode(xRoot);
-				Node* tmp=xRoot->left;
+				Node* tmp = xRoot->left;
 				mergeNode->right = xRoot->right;
 				delete xRoot;
 				return tmp;
 			}
-			return xRoot;		
+			return xRoot;
 		}
-		
-		Node* rightRotate(Node* xRoot){
-			if(xRoot==nullptr) return nullptr;
+
+		Node* rightRotate(Node* xRoot) {
+			if (xRoot == nullptr || xRoot->left == nullptr) return xRoot;
 			Node* K = xRoot->left;
 			xRoot->left = K->right;
 			K->right = xRoot;
 			return K;
 		}
-		
-		Node* leftRotate(Node* xRoot){
-			if (xRoot==nullptr) return nullptr;
+
+		Node* leftRotate(Node* xRoot) {
+			if (xRoot == nullptr || xRoot->right == nullptr) return xRoot;
 			Node* K = xRoot->right;
 			xRoot->right = K->left;
 			K->left = xRoot;
 			return K;
 		}
-		
-
-
 };
 
 int main() {
@@ -427,6 +390,6 @@ int main() {
 	cout<<"\nDelete by Merging"<<endl;
 	myT.root = myT.deleteByMerging(myT.root, 10);
 	myT.breadth_traversal();
-	
+
 	return 0;
 }
